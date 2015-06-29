@@ -30,7 +30,7 @@
      ```obj-c
      UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:@"locations" forIndexPath:indexPath];
      ```
- Important to note is making sure the Identifier matches your prototype cell.  AS WELL, we are not alloc/init'ing a cell (as you're familiar with alloc/init'ing objects you've made in previous labs).  YOU MUST use the dequeueResuableCellWithIdentifier" which does a lot of magic for you, it's not filling out EVERY SINGLE CELL all at once, this method gets called continuously as you scroll down.
+ Important to note is making sure the Identifier matches your prototype cell.  AS WELL, we are not alloc/init'ing a cell (as you're familiar with alloc/init'ing objects you've made in previous labs).  YOU MUST use the dequeueResuableCellWithIdentifier" , it's not filling out EVERY SINGLE CELL all at once, this method gets called continuously as you scroll down.
 
 * Grab out the location we want to use to FILL out the current cells info as this method is called.  A property on NSIndexPath contains the .row and the .section - as this method gets called, it is like enumerating through any other loop you're familiar with as in for (int i = 0 ; i < 3 ; i++) i in this case is able to be used in this for loop example, think of the .row property on NSIndexPath in the SAME WAY.  The first time this method is called, .row is 0, the second time .row on indexPath is 1 and so on and so on.  With this info, we can grab the appropirate data from our ARRAY holding the locations as such.
     
@@ -45,7 +45,7 @@
     cell.detailTextLabel.text = [NSString stringWithFormat:@"%ld", amountOfTriviaItemsInLocation];
    ```
 
-* After all of this above magic, we will "return cell" as we filled it out to our liking with the specific location object in hand.
+* After all of this, we will "return cell" as we filled it out to our liking with the specific location object in hand.
 
 *   In the prepare for segue method which we want to UNCOMMENT, we want to access the tapped cell.  We can do this in two ways, accessing the info sent in through Sender (which here is a UITableViewCell *) or we can use a method on self.tableview indexPathForSelectedRow
 
