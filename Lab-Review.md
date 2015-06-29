@@ -62,34 +62,24 @@
 
 
 
-TRIVIA PORTION
+# TRIVIA PORTION
 
-*   in the .h portion of the VC, set up a property.  NSArray *trivia
-*   in the .m portion of the VC, import the "FISTrivia.h" class"
+* in the .h portion of the VC, set up a property.  NSArray *trivia
+* in the .m portion of the VC, import the "FISTrivia.h" class"
 
-
-
-== Similiar to the other VC, setup the MAIN methods of dealing with a table view controller.  Returning the count of the items in the arraw in the numberOfRowsInSection.  As well, in creating a cell you want to do the following: 
-
+* Similiar to the other VC, setup the MAIN methods of dealing with a table view controller.  Returning the count of the items in the arraw in the numberOfRowsInSection.  As well, in creating a cell you want to do the following: 
+    ```obj-c
     UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:@"locationsDetail" forIndexPath:indexPath];
-
 
     FISTrivia *triviaItem = self.trivia[indexPath.row];
 
     cell.textLabel.text = triviaItem.content;
 
     return cell;
+    ```
 
-
-
-
-
-
-
-
-
-
-
+***Code to copy and paste:***
+```obj-c
 - (void)generateTestData {
 
 FISLocation *jimsHouse = [[FISLocation alloc] initWithName:@"JIM TOWN"
@@ -131,6 +121,5 @@ Likes:1];
 
 
 self.locations = @[jimsHouse, tomsHouse, neilsHouse];
-
 }
-
+```
