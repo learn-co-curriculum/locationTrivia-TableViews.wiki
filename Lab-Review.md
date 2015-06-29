@@ -3,58 +3,62 @@
  Video Review for iOS-0615 class: https://vimeo.com/131024274
 
 
-1  Create two Table View Controllers, embed the first one into a Navigation Controller.  
-2  Attributes Inspector within 1st TVC (Table View Controller), set the Table View Cell STYLE to "Right Detail"
-3  In that same area where you set "Right Detail", set an Identifier ("locations") so we can reference this particular protoype cell in our code later.
-4  Create two ViewControllers - FISLocationsTableViewController & FISTriviaTableViewController.  
-5  Back to the storyboard, set the custom class of the TableVC's to the respective VC set in Step #3
-6  Option drag from the protoype cell in the first TableVC to the second one (which will represent the Trivia)
-7  Set the accessibility labels in code in viewDidLoad (For TEST purposes),
+* Create two Table View Controllers, embed the first one into a Navigation Controller. 
+* Attributes Inspector within 1st TVC (Table View Controller), set the Table View Cell STYLE to "Right Detail"
+* In that same area where you set "Right Detail", set an Identifier ("locations") so we can reference this particular protoype cell in our code later.
+* Create two ViewControllers - FISLocationsTableViewController & FISTriviaTableViewController.
+* Back to the storyboard, set the custom class of the TableVC's to the respective VC set in Step #3
+* Option drag from the protoype cell in the first TableVC to the second one (which will represent the Trivia)
 
-self.tableView.accessibilityLabel = @"Locations Table";
-self.tableView.accessibilityIdentifier = @"Locations Table";
-self.tableView.accessibilityIdentifier = @"Trivia Table";
-self.tableView.accessibilityLabel = @"Trivia Table";
+* Set the accessibility labels in code in viewDidLoad (For TEST purposes),
+    ```obj-c
+    self.tableView.accessibilityLabel = @"Locations Table";
+    self.tableView.accessibilityIdentifier = @"Locations Table";
+    self.tableView.accessibilityIdentifier = @"Trivia Table"; 
+    self.tableView.accessibilityLabel = @"Trivia Table";
+    ```
 
-7 - Create Dummy Data, just copy/paste what I have below into viewDidLoad
+* Create Dummy Data, just copy/paste what I have below into viewDidLoad
+* Provided with various methods to use when sublcassing UITableViewController.
+* Need to implement the "numberOfRowsInSection" method.  This will produce the amount of rows in a particular section (which in this case there's only 1 section, we don't need to implement that method as it defaults to 1, you will see later where you will utilize sections')
+* A certain of amount of items, how do we know how many we have?  We have our items/locations in this case inside of an array, what method would we call to see how many items are in this array? 
 
-
-
-*   Provided with various methods to use when sublcassing UITableViewController.
-
-*   Need to implement the "numberOfRowsInSection" method.  This will produce the amount of rows in a particular section (which in this case there's only 1 section, we don't need to implement that method as it defaults to 1, you will see later where you will utilize sections')
-
-*   A certain of amount of items, how do we know how many we have?  We have our items/locations in this case inside of an array, what method would we call to see how many items are in this array? 
-            return [self.locations count];
+    ```obj-c
+   return [self.locations count];
+    ```
 
 *   Next is implementing the cellForRowAtIndexPath.  Here (as you know) is where the cells DATA/INFORMATION is filled out.  We've already established the amount of cells (from the count above).  But we aren't creating EVERY SINGLE cell all at once.  As you've seen in lecture, you create a Table View Cell as follows :
-            UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:@"locations" forIndexPath:indexPath];
-        ^^ Important to note is making sure the Identifier matches your prototype cell.  AS WELL, we are not alloc/init'ing a cell (as you're familiar with alloc/init'ing objects you've made in previous labs).  YOU MUST use the dequeueResuableCellWithIdentifier" which does a lot of magic for you, it's not filling out EVERY SINGLE CELL all at once, this method gets called continuously as you scroll down.
+     ```obj-c
+     UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:@"locations" forIndexPath:indexPath];
+     ```
+ Important to note is making sure the Identifier matches your prototype cell.  AS WELL, we are not alloc/init'ing a cell (as you're familiar with alloc/init'ing objects you've made in previous labs).  YOU MUST use the dequeueResuableCellWithIdentifier" which does a lot of magic for you, it's not filling out EVERY SINGLE CELL all at once, this method gets called continuously as you scroll down.
 
-====Grab out the location we want to use to FILL out the current cells info as this method is called.  A property on NSIndexPath contains the .row and the .section - as this method gets called, it is like enumerating through any other loop you're familiar with as in for (int i = 0 ; i < 3 ; i++)
-    i in this case is able to be used in this for loop example, think of the .row property on NSIndexPath in the SAME WAY.  The first time this method is called, .row is 0, the second time .row on indexPath is 1 and so on and so on.  With this info, we can grab the appropirate data from our ARRAY holding the locations as such.
+* Grab out the location we want to use to FILL out the current cells info as this method is called.  A property on NSIndexPath contains the .row and the .section - as this method gets called, it is like enumerating through any other loop you're familiar with as in for (int i = 0 ; i < 3 ; i++) i in this case is able to be used in this for loop example, think of the .row property on NSIndexPath in the SAME WAY.  The first time this method is called, .row is 0, the second time .row on indexPath is 1 and so on and so on.  With this info, we can grab the appropirate data from our ARRAY holding the locations as such.
     
+    ```obj-c
     FISLocation *currentLocation = self.locations[indexPath.row];
     NSUInteger amountOfTriviaItemsInLocation = [currentLocation.trivia count];
+    ```
+ Since we setup our prototype cell as "right detail" we can access the textLabel and detailTextLabel here in in this method.  Since we have a location in hand now, we will use that info to set the textLabel and detailTextLabel.text properties.
 
-
-==Since we setup our prototype cell as "right detail" we can access the textLabel and detailTextLabel here in in this method.  Since we have a location in hand now, we will use that info to set the textLabel and detailTextLabel.text properties.
-
+    ```obj-c
     cell.textLabel.text = currentLocation.name;
     cell.detailTextLabel.text = [NSString stringWithFormat:@"%ld", amountOfTriviaItemsInLocation];
+   ```
 
-== After all of this above magic, we will "return cell" as we filled it out to our liking with the specific location object in hand.
-
-
+* After all of this above magic, we will "return cell" as we filled it out to our liking with the specific location object in hand.
 
 *   In the prepare for segue method which we want to UNCOMMENT, we want to access the tapped cell.  We can do this in two ways, accessing the info sent in through Sender (which here is a UITableViewCell *) or we can use a method on self.tableview indexPathForSelectedRow
 
+    ```obj-c
     NSInteger selectedIndexOfTappedCell = [[self.tableView indexPathForSelectedRow] row];
     FISLocation *chosenLocation = self.locations[selectedIndexOfTappedCell];
+   ```
 
+    ```obj-c
     FISTriviaTableViewController *destVC = segue.destinationViewController;
     destVC.trivia = chosenLocation.trivia;
-
+    ```
 
 
 
@@ -129,5 +133,4 @@ Likes:1];
 self.locations = @[jimsHouse, tomsHouse, neilsHouse];
 
 }
-
 
