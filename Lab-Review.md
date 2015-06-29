@@ -124,7 +124,7 @@ self.locations = @[jimsHouse, tomsHouse, neilsHouse];
     return cell;
     ```
 
-##JOES NOTES (pasted here by Jim after pasting the above to Joe on Slack)
+##JOES NOTES (this was Joes response to the above wiki on Slack)
 
 
 * On Before you get into the TVC methods…do a check for understanding. Ask the class…what are the three most important methods?
