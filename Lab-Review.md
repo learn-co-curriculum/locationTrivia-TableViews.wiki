@@ -2,7 +2,6 @@
 
  Video Review for iOS-0615 class: https://vimeo.com/131024274
 
-
 * Create two Table View Controllers, embed the first one into a Navigation Controller. 
 * Attributes Inspector within 1st TVC (Table View Controller), set the Table View Cell STYLE to "Right Detail"
 * In that same area where you set "Right Detail", set an Identifier ("locations") so we can reference this particular protoype cell in our code later.
@@ -124,3 +123,15 @@ self.locations = @[jimsHouse, tomsHouse, neilsHouse];
 
     return cell;
     ```
+
+##JOES NOTES (pasted here by Jim after pasting the above to Joe on Slack)
+
+
+* On Before you get into the TVC methods…do a check for understanding. Ask the class…what are the three most important methods?
+* On the enumeration point about what the `cellForRowAtIndexPath` method does. Do another check for understand. “If we have 15 locations….how many times does the `numberOfRows` method get called? How many times does the `cellForRowAtIndexPath` get called?"
+* UITableViews were designed with Arrays in mind. Because of that…what do you think Apple had the first row start at?
+* I love the “reduce to previously solved problem” stuff. We know how to interact with `UILabel`s…but we don’t know how to interact with `UITableViewCell`s. Thankfully, Apple new that and wanted to help us out….so a cell just has a label in it
+* It’s not magic…it’s logical. They should be able to understand what the setting up the cell is
+* As much as possible constantly be compiling and checking that it worked. Showing exactly what each line of code actually *does*
+* Once you do the trivia portion…there should be a *ton* of checks for understanding. They should pretty muych write the code through your hands
+* Also point out the pattern! this pattern is super consistent
