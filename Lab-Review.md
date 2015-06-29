@@ -1,8 +1,7 @@
 # locationTrivia-TableViews wiki
 
- JIM'S Review for iOS-0615 class: https://vimeo.com/131024274
-
- JOE'S Review for iOS-004 class: https://vimeo.com/119993001
+JIM'S Review for iOS-0615 class: https://vimeo.com/131024274   
+JOE'S Review for iOS-004 class: https://vimeo.com/119993001
 
 * Create two Table View Controllers, embed the first one into a Navigation Controller. 
 * Attributes Inspector within 1st TVC (Table View Controller), set the Table View Cell STYLE to "Right Detail"
